@@ -148,9 +148,16 @@ def _is_oom(exc: RuntimeError) -> bool:
 def estimate_once_from_sampler(sampler: Sampler, d: int, t: int, n_samples: int, *,
                                     device: Optional[torch.device] = None,
                                     dtype: torch.dtype = torch.complex64,
-                                    generator: Optional[torch.Generator] = None):
+                                    generator: Optional[torch.Generator] = None,
+                                    return_n_used: bool = False):
     """Draw n_samples unitaries from `sampler` (split into two independent
         halves A, B) and estimate F^(t) from all n_a * n_b cross pairs.
+
+    On a CUDA OOM, halves n_samples and retries (down to a floor of 4), so
+    the actual n used can be smaller than requested. return_n_used=True
+    also returns that actual n -- only estimate_until_converged_from_sampler
+    needs it, to clamp its own doubling instead of re-discovering the same
+    OOM every iteration; every other caller just wants the Estimate.
     """
     if device is None:
         device = get_device()
@@ -161,7 +168,8 @@ def estimate_once_from_sampler(sampler: Sampler, d: int, t: int, n_samples: int,
         try:
             UA = sampler(n_a, device=device, dtype=dtype, generator=generator)
             UB = sampler(n_b, device=device, dtype=dtype, generator=generator)
-            return _estimate_from_batches(UA, UB, t, d), n
+            est = _estimate_from_batches(UA, UB, t, d)
+            return (est, n) if return_n_used else est
         except RuntimeError as e:
             if not _is_oom(e) or n <= 4:
                 raise
@@ -195,7 +203,8 @@ def estimate_until_converged_from_sampler(sampler: Sampler, d: int, t: int, *,
     n_samples = min(n_samples, max_batch_size) 
 
     est, achieved = estimate_once_from_sampler(sampler, d, t, n_samples,
-                                                    device=device, dtype=dtype, generator=generator)
+                                                    device=device, dtype=dtype, generator=generator,
+                                                    return_n_used=True)
     
     if achieved < n_samples:
         max_batch_size = min(max_batch_size, achieved)
@@ -216,7 +225,7 @@ def estimate_until_converged_from_sampler(sampler: Sampler, d: int, t: int, *,
         n_samples = min(n_samples * 2, max_batch_size)
         new_est, achieved = estimate_once_from_sampler(sampler, d, t, n_samples,
                                                              device=device, dtype=dtype,
-                                                             generator=generator)
+                                                             generator=generator, return_n_used=True)
         if achieved < n_samples:
             max_batch_size = min(max_batch_size, achieved)
             n_samples = achieved
@@ -243,11 +252,10 @@ def estimate_once(arch: Architecture, n_qubits: int, reps: int, t: int, n_sample
     """
     estimate_once_from_sampler Wrapper for circuit_set/generic_ansatz architectures.
     """
-    est,_ = estimate_once_from_sampler(
+    return estimate_once_from_sampler(
         _circuit_sampler(arch, n_qubits, reps), 2 ** n_qubits, t, n_samples,
         device=device, dtype=dtype, generator=generator,
     )
-    return est
 
 
 def estimate_until_converged(arch: Architecture, n_qubits: int, reps: int, t: int, *,
