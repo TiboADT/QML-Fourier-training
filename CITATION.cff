@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Toward Haar-Inspired Ansatz Design for Quantum Neural Networks"
+type: software
+authors:
+  - family-names: Ardant
+    given-names: Thibaud
+    orcid: "https://orcid.org/0009-0009-8661-8293"
+    affiliation: "LISN UMR-9015, CNRS, Université Paris-Saclay, France"
+  - family-names: Vialle
+    given-names: Stéphane
+    orcid: "https://orcid.org/0000-0002-8549-4040"
+    affiliation: "LISN UMR-9015, CNRS, Université Paris-Saclay, CentraleSupélec, France"
+  - family-names: Rontani
+    given-names: Damien
+    orcid: "https://orcid.org/0000-0001-6336-2269"
+    affiliation: "LMOPS EA-4423, Université de Lorraine, CentraleSupélec, France"
+license: Apache-2.0
+repository-code: "https://github.com/TiboADT/QML-Fourier-training"
+# TODO once published: add `preferred-citation` (type: article) with the
+# venue/year/DOI, and a `doi:` key here pointing at the archived code
+# release (Software Heritage or a Zenodo/GitHub-release DOI -- see
+# README.md's "Citing this work" section).
