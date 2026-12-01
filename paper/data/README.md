@@ -42,8 +42,8 @@ a608119, 6 qubits, t = 2").
 ## Regenerating from scratch
 
 ```bash
-python run.py frame-potential --circuits 1-19 30 32-34 --generic --n-qubits 6 --reps 1 2 3 --t 2 --seed 0 --out paper/data/
-python run.py train --circuits 1-19 30 32-34 --generic --n-qubits 6 --layers 3 --seed 0 --out paper/data/
+python run.py frame-potential --generic --n-qubits 6 --reps 1 2 3 --t 2 --seed 0 --out paper/data/
+python run.py train --generic --n-qubits 6 --layers 3 --seed 0 --out paper/data/
 ```
 
 (illustrative — match the actual sweep parameters used for the final

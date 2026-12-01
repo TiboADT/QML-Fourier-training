@@ -92,10 +92,6 @@ python check.py show 21110 --generic --n-qubits 4 --reps 2
 python check.py show 7 --n-qubits 6 --reps 2 --mpl
 ```
 
-The full catalogue of all 93 architectures (`paper/catalogue/`) is what
-Appendix C's figure is built from — see that folder's docstrings for how
-to rebuild it.
-
 ## Code map
 
 | File | What it does |

@@ -3,7 +3,7 @@ import functools
 import pennylane as qp
 import torch
 
-import haar_reparam
+import extras.haar_reparam as haar_reparam
 
 def local_su2(params, wires = None):
     """ 

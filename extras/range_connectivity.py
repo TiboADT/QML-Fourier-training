@@ -59,7 +59,7 @@ import torch
 
 from circuits import core_kak, haar_su2_params, local_su2
 from frame_potential import apply_embedded_gate, get_device
-from haar_reparam import kak1_block_matrix, sample_canonical
+from extras.haar_reparam import kak1_block_matrix, sample_canonical
 
 
 def random_matching(n_qubits: int, max_range: int, rng: np.random.Generator) -> list[tuple[int, int]]:
