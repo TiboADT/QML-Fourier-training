@@ -9,3 +9,15 @@ output.log
 pull_remote_results.sh
 /ref/
 /new/
+
+# paper/: the dataset is published separately (Zenodo / Recherche Data
+# Gouv, see README.md) -- only the note on how to get it stays in git.
+/paper/data/*
+!/paper/data/README.md
+
+# regenerable LaTeX/figure build output, not source
+/paper/catalogue/figs/
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz

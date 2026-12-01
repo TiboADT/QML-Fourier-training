@@ -1,11 +1,11 @@
 VENV_DIR=.venv
 
-.PHONY: venv install activate
+.PHONY: install activate reset
 
-venv:
+$(VENV_DIR):
 	python3 -m venv $(VENV_DIR)
 
-install: .venv
+install: $(VENV_DIR)
 	$(VENV_DIR)/bin/pip install --upgrade pip
 	$(VENV_DIR)/bin/pip install -r requirements.txt
 
