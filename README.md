@@ -35,6 +35,11 @@ make install
 source .venv/bin/activate
 ```
 
+Then, to see the three main pieces (a circuit, its frame potential, and
+training it) in under a minute, open
+[`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb) — self-contained,
+no pre-existing data needed.
+
 ## Reproduce the paper
 
 ```bash
@@ -107,6 +112,7 @@ to rebuild it.
 | `run.py` | The CLI: `run.py train` and `run.py frame-potential`. `--help` on either for the full flag list. |
 | `check.py` / `checks/` | A second CLI for one-off validation/inspection (`show`, `validate`, `benchmark`), as opposed to `run.py`'s logged sweeps. |
 | `paper/` | Everything specific to reproducing the paper's figures and data — see above. |
+| `notebooks/quickstart.ipynb` | The fast, self-contained tour linked above. |
 
 ## Output files
 
